@@ -24,6 +24,14 @@ Without Supabase settings the app runs in **demo mode**: everything works in the
 
 `IMAGE_API_ENDPOINT` is `https://fal.run` or `https://api.replicate.com/v1`; the code adapts to either.
 
+## Hosting
+
+`.github/workflows/deploy.yml` tests, builds and publishes the app to GitHub Pages on every push to the default branch: https://aviaro778.github.io/dulty/. Turn it on once under Settings > Pages > Source: GitHub Actions. The build uses the hosted Supabase project (`usebdmhckwxmuqtujwiu`), so it is never a demo.
+
+Database and function changes are not deployed by the workflow. Run `npx supabase db push` and `npx supabase functions deploy`.
+
+To host at the root of a domain instead, drop `BASE_PATH` from the workflow.
+
 ## Manage content (Supabase table editor)
 
 | Task | Where |

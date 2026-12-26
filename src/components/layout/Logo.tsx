@@ -2,7 +2,7 @@
 export function Logo() {
   return (
     <span className="flex items-center gap-2">
-      <img src="/icon.svg" alt="" width={40} height={40} />
+      <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" width={40} height={40} />
       <span className="type-h2 font-bold!" dir="ltr">Dulty</span>
     </span>
   )

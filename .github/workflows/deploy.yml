@@ -1,0 +1,46 @@
+# Builds the web app and publishes it to GitHub Pages on every push to the default branch.
+# Setup, once: repository Settings > Pages > Source: GitHub Actions.
+name: Deploy
+
+on:
+  push:
+    branches: [main, claude/sweet-hypatia-fasdk9]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  deploy:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    env:
+      BASE_PATH: /${{ github.event.repository.name }}/
+      # Both are public by design: every visitor's browser receives them. Row level security guards the data.
+      SUPABASE_URL: https://usebdmhckwxmuqtujwiu.supabase.co
+      SUPABASE_ANON_KEY: sb_publishable_f4i22ksoQZeVQyGoqWMnwQ_eWx4YRCP
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      # GitHub Pages serves 404.html for unknown paths, which lets deep links such as /news open the app.
+      - run: cp dist/index.html dist/404.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: pages
+        uses: actions/deploy-pages@v4

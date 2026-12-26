@@ -63,7 +63,7 @@ export function createLiveApi(url: string, anonKey: string): Api {
       return () => data.subscription.unsubscribe()
     },
     async signInWithGoogle() {
-      check(await db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin } }))
+      check(await db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: new URL(import.meta.env.BASE_URL, window.location.origin).href } }))
     },
     async sendCode(phone) {
       const { error } = await db.auth.signInWithOtp({ phone })

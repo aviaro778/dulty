@@ -4,7 +4,11 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
 
+// Where the app is served from: '/' normally, '/<repo>/' on GitHub Pages.
+const base = process.env.BASE_PATH ?? '/'
+
 export default defineConfig({
+  base,
   // Only these two reach the browser. Server keys live in the edge functions.
   envPrefix: ['SUPABASE_URL', 'SUPABASE_ANON_KEY'],
   resolve: {
@@ -26,13 +30,14 @@ export default defineConfig({
         lang: 'he',
         dir: 'rtl',
         display: 'standalone',
-        start_url: '/',
+        start_url: base,
+        scope: base,
         theme_color: '#F5F7FB',
         background_color: '#F5F7FB',
         icons: [
-          { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
-          { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
     }),
