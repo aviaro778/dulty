@@ -1,0 +1,85 @@
+@import './tokens.css';
+@import 'tailwindcss';
+
+/* Tailwind knows only Dulty's tokens. The default palette, radii, shadows and type scale are removed. */
+@theme inline {
+  --color-*: initial;
+  --color-primary: var(--dl-primary);
+  --color-primary-pressed: var(--dl-primary-pressed);
+  --color-primary-soft: var(--dl-primary-soft);
+  --color-primary-disabled: var(--dl-primary-disabled);
+  --color-ink: var(--dl-ink);
+  --color-ink-2: var(--dl-ink-2);
+  --color-muted: var(--dl-muted);
+  --color-bg: var(--dl-bg);
+  --color-surface: var(--dl-surface);
+  --color-line: var(--dl-border);
+  --color-line-strong: var(--dl-border-strong);
+  --color-track: var(--dl-track);
+  --color-success: var(--dl-success);
+  --color-success-soft: var(--dl-success-soft);
+  --color-notice: var(--dl-notice);
+  --color-notice-soft: var(--dl-notice-soft);
+  --color-overlay: var(--dl-overlay);
+
+  --radius-*: initial;
+  --radius-input: var(--dl-radius-input);
+  --radius-button: var(--dl-radius-button);
+  --radius-card: var(--dl-radius-card);
+  --radius-sheet: var(--dl-radius-sheet);
+  --radius-pill: var(--dl-radius-pill);
+
+  --shadow-*: initial;
+  --shadow-card: var(--dl-shadow-card);
+  --text-*: initial;
+  --font-*: initial;
+
+  --spacing: 4px;
+  --spacing-button: var(--dl-size-button);
+  --spacing-button-sm: var(--dl-size-button-sm);
+  --spacing-touch: var(--dl-size-touch-min);
+  --spacing-input-bar: var(--dl-size-input-bar);
+  --spacing-tab-bar: var(--dl-size-tab-bar);
+
+  --ease-*: initial;
+  --ease-dl: var(--dl-easing);
+  --default-transition-duration: var(--dl-motion-fast);
+  --default-transition-timing-function: var(--dl-easing);
+  --container-app: 480px;
+}
+
+@utility type-display { font: var(--dl-text-display); }
+@utility type-h1 { font: var(--dl-text-h1); }
+@utility type-h2 { font: var(--dl-text-h2); }
+@utility type-body-l { font: var(--dl-text-body-l); }
+@utility type-body { font: var(--dl-text-body); }
+@utility type-small { font: var(--dl-text-small); }
+/* 15px: tags and tab labels only. */
+@utility type-caption { font: var(--dl-text-caption); }
+
+@utility pb-safe { padding-block-end: max(16px, env(safe-area-inset-bottom)); }
+
+@layer base {
+  body {
+    background: var(--dl-bg);
+    color: var(--dl-ink);
+    font: var(--dl-text-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled) { cursor: pointer; }
+  /* Transparent outline keeps focus visible in Windows high-contrast mode. */
+  :focus-visible { outline: 2px solid transparent; box-shadow: var(--dl-focus-ring); }
+  ::placeholder { color: var(--dl-muted); opacity: 1; }
+  h1:focus { outline: none; box-shadow: none; }
+}
+
+@keyframes dl-fade { from { opacity: 0; } }
+@keyframes dl-rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes dl-breathe { 50% { opacity: 0.4; } }
+@utility animate-fade { animation: dl-fade var(--dl-motion-base) var(--dl-easing); }
+@utility animate-rise { animation: dl-rise var(--dl-motion-base) var(--dl-easing); }
+@utility animate-breathe { animation: dl-breathe 1.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::backdrop { transition: none !important; animation: none !important; }
+}
